@@ -1,0 +1,21 @@
+{
+  "name": "@shivaclaw/trishula",
+  "version": "1.0.0",
+  "description": "TRISHULA — a dialectic cognitive-cycle architecture for sovereign AI agents: guarded artifacts, adversarial doubt lifecycle, weekly preservation.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["openclaw", "cognitive-cycle", "agent-memory", "dialectic", "doubt", "sovereign"],
+  "dependencies": {
+    "typebox": "1.3.34"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.3.24-beta.2"
+  },
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "compat": {
+      "pluginApi": ">=2026.3.24-beta.2",
+      "minGatewayVersion": "2026.3.24-beta.2"
+    }
+  }
+}

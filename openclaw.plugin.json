@@ -1,0 +1,16 @@
+{
+  "id": "trishula",
+  "name": "TRISHULA",
+  "description": "Dialectic cognitive-cycle architecture for sovereign AI agents: guarded weekly artifacts, atomic writes, adversarial doubt lifecycle, and offsite preservation.",
+  "categories": ["developer-tools"],
+  "contracts": {
+    "tools": ["trishula_guard"]
+  },
+  "activation": {
+    "onStartup": false
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false
+  }
+}
