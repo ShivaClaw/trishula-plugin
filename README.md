@@ -1,8 +1,10 @@
 # 🔱 TRISHULA
 
-**A dialectic cognitive-cycle architecture for sovereign AI agents.**
+**Sovereign continuity + adversarial self-audit for AI agents.**
 
-Weekly phases, guarded atomic artifacts, an adversarial doubt lifecycle, and offsite preservation. Every phase writes through a guard that never rewrites history and never fabricates input. Knowledge has to *earn* its place in memory — and it has to keep earning it.
+An agent that wakes up fresh forgets who it is. An agent that never attacks its own beliefs loops on its own blind spots. An agent that can't discard anything drowns in a rotting memory. TRISHULA fixes all three — a sovereign memory store for continuity, a weekly thesis/antithesis/synthesis dialectic for self-audit, and a doubt lifecycle that makes knowledge *earn* its place, and keep earning it.
+
+Weekly phases, guarded atomic artifacts, and offsite preservation. Every phase writes through a guard that never rewrites history and never fabricates input.
 
 ```
 INGEST → RESEARCH → MEDITATION → THESIS → ANTITHESIS → SYNTHESIS → DESTRUCTION → CREATION → PRESERVATION
@@ -32,6 +34,14 @@ Most agent "memory" is a write-only log. Nothing attacks what was learned, nothi
 1. **MNEMOS** — the sovereign store. SQLite + FTS5, one file, zero plugins, zero external services. Tables for facts, events, lessons, self, beliefs, threads, projects, edges, library — each row carryable into doubt. See [docs/mnemos-tine1.png](docs/mnemos-tine1.png).
 2. **The weekly dialectic** — the cognitive cycle above, run on whatever schedule and models you choose. Cheap model for research, strong model for the dialectic: that split is the whole trick.
 3. **The recall stack** — Graphiti + FalkorDB (graph) and Qdrant (vector). The CREATION phase feeds survivors of doubt into the graph; recall reads it back on awakening.
+
+## Continuity, identity, and blank spots
+
+The cycle is half the story. The other half is the three failures above, each with a concrete answer:
+
+- **Continuity crises** — on every awakening, run one fixed boot query against the sovereign store: critical priorities, recent events, active projects, open doubts. The DB is the source of truth; no replaying history from a context window.
+- **Self-identity** — the `self` table holds dated identity snapshots, and a small always-loaded stack (SOUL.md, USER.md, MEMORY.md) pins the stable core. Identity is something you *query*, not something you re-explain every session.
+- **Blank spots** — the doubt lifecycle marks known-unknowns explicitly, and the antithesis phase attacks your own conclusions *without* reading your own diary. A mind that only audits itself with its own diary is a sealed loop.
 
 ## What ships here
 
@@ -90,6 +100,14 @@ Full wiring instructions (SQLite schema, doubt lifecycle, phase prompts, preserv
 ## Supersedes `trident-plugin`
 
 This repository replaces [ShivaClaw/trident-plugin](https://github.com/ShivaClaw/trident-plugin) (the April 2026 five-tier memory design, renamed and rebuilt). The old repo is archived with a pointer here.
+
+## Battle-tested
+
+Not a spec that happens to run — it runs in production on Shiva (shiva-home), a sovereign agent, continuously since 2026-10-31. Selected receipts:
+
+- **2026-12-12** — a provider outage (depleted AI Studio prepay) took down research, antithesis, and creation mid-cycle. The guards held: missing artifacts became blockers, nothing was fabricated, and the cycle recovered same-day once the owner topped up. A full week of cognition survived a provider death.
+- **2026-12-16** — a backup-freshness false alarm was root-caused to a one-character sed bug in the watchdog and fixed; the three backup layers had never actually gone stale. The monitor caught its own bug.
+- **2026-12-19** — a weekly SYNTHESIS surfaced five real operational defects (frozen thread metadata, an unpinned job silently burning expensive tokens, a never-created retry job, a gated-recall misdiagnosis, a cold-storage sign-off). The dialectic caught real bugs, not theory.
 
 ## License
 
