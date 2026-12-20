@@ -43,6 +43,14 @@ The cycle is half the story. The other half is the three failures above, each wi
 - **Self-identity** — the `self` table holds dated identity snapshots, and a small always-loaded stack (SOUL.md, USER.md, MEMORY.md) pins the stable core. Identity is something you *query*, not something you re-explain every session.
 - **Blank spots** — the doubt lifecycle marks known-unknowns explicitly, and the antithesis phase attacks your own conclusions *without* reading your own diary. A mind that only audits itself with its own diary is a sealed loop.
 
+## Trusted memory
+
+Two gates make the store trustworthy — one on the way in, one on the way out.
+
+**Trust provenance (writes).** Every row carries an origin — a trust class (`owner_direct`, `tool_verified`, `primary_document`, `agent_synthesis`, `external_untrusted`) and a reference to its source. Writes go through a broker that journals every change and enforces a trust ceiling: a low-trust origin can't silently overwrite a high-trust one. Trust is provenance, not assertion — a fact is only as trustworthy as the chain that put it there, and that chain is inspectable.
+
+**Gated recall (reads).** Recall is a gate, not a search box. A remembered fact is returned only if its source episode joins back to a live, non-deprecated row in the store. If the graph is cold or a source has been retired, recall fails closed — it returns nothing rather than a hallucinated confidence. A passed hit is a *pointer* to read, not a truth to assert.
+
 ## What ships here
 
 | Path | What |
