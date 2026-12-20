@@ -48,7 +48,7 @@ What it deliberately does **not** ship: anyone's cron schedules, model choices, 
 
 ## Wiring it up
 
-1. **Storage:** any SQLite DB with `facts`, `events`, `lessons`, `projects`, `threads`, `beliefs` tables plus a `doubt_status`/`doubt_deadline`/`doubt_reason` column family. Python's `sqlite3` module, `date('now','localtime')` for stamps.
+1. **Storage:** any SQLite DB with `facts`, `events`, `lessons`, `projects`, `threads`, `beliefs` tables plus a `doubt_status`/`doubt_deadline`/`doubt_reason` column family. Python's `sqlite3` module, `date('now','localtime')` for stamps. **Deadline comparisons MUST use `datetime('now','localtime')`** — never `date()` against a full timestamp deadline (sorts after the bare date and silently defers expiry; verified 2026-11-04).
 2. **Doubt lifecycle:** apply `scripts/doubt_lifecycle.sql`. Zero-evidence doubts get one 7-day silence extension; the second silent expiry executes. Importance-5 human-sourced rows and the `self`/`beliefs` tables escalate, never auto-execute.
 3. **Cycle directory:** one folder per ISO week, e.g. `cycles/2026-W44/`. Each phase writes one artifact through `trishula_guard`.
 4. **Schedule:** run the phases however you like — by hand, via your agent's scheduler, or split across models (cheap model for research, strong model for the dialectic — that split is the whole trick).
